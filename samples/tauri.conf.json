@@ -1,0 +1,24 @@
+{
+  "productName": "DeskNote",
+  "version": "2.1.0",
+  "identifier": "com.example.desknote",
+  "app": {
+    "withGlobalTauri": true,
+    "security": {
+      "csp": "default-src 'self'; script-src 'self' 'unsafe-inline'"
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["dmg", "nsis", "deb", "appimage"],
+    "macOS": {
+      "signingIdentity": "Developer ID Application: Example Corp"
+    }
+  },
+  "plugins": {
+    "updater": {
+      "endpoints": ["http://updates.example.internal/latest.json"],
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk="
+    }
+  }
+}

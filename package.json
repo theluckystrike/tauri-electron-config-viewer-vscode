@@ -1,0 +1,289 @@
+{
+  "name": "zovo-tauri-electron-config-viewer",
+  "displayName": "Tauri & Electron Config View",
+  "description": "Inspect tauri.conf.json, electron-builder.yml, electron-builder.json, forge.config.js and capacitor.config.json offline: CSP, allowlist, signing and bundle targets.",
+  "version": "0.1.0",
+  "publisher": "zovo",
+  "license": "MIT",
+  "icon": "icon.png",
+  "galleryBanner": {
+    "color": "#0F172A",
+    "theme": "dark"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/theluckystrike/tauri-electron-config-viewer-vscode"
+  },
+  "bugs": {
+    "url": "https://github.com/theluckystrike/tauri-electron-config-viewer-vscode/issues"
+  },
+  "homepage": "https://github.com/theluckystrike/tauri-electron-config-viewer-vscode#readme",
+  "engines": {
+    "vscode": "^1.75.0"
+  },
+  "categories": [
+    "Other",
+    "Visualization"
+  ],
+  "keywords": [
+    "tauri",
+    "electron",
+    "electron-builder",
+    "electron-forge",
+    "capacitor",
+    "csp",
+    "security",
+    "viewer"
+  ],
+  "main": "./src/extension.js",
+  "activationEvents": [
+    "onUri",
+    "onCustomEditor:zovo-tauriview.viewer"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": true
+    },
+    "virtualWorkspaces": true
+  },
+  "contributes": {
+    "customEditors": [
+      {
+        "viewType": "zovo-tauriview.viewer",
+        "displayName": "Tauri & Electron Config View",
+        "selector": [
+          { "filenamePattern": "tauri.conf.json" },
+          { "filenamePattern": "tauri.*.conf.json" },
+          { "filenamePattern": "electron-builder.yml" },
+          { "filenamePattern": "electron-builder.yaml" },
+          { "filenamePattern": "electron-builder.json" },
+          { "filenamePattern": "forge.config.js" },
+          { "filenamePattern": "forge.config.ts" },
+          { "filenamePattern": "capacitor.config.json" }
+        ],
+        "priority": "default"
+      }
+    ],
+    "commands": [
+      {
+        "command": "zovoTauriview.openWith",
+        "title": "Open in Tauri & Electron Config View",
+        "category": "Tauri & Electron Config View",
+        "icon": "$(shield)"
+      },
+      {
+        "command": "zovoTauriview.openSample",
+        "title": "Open the Sample Tauri Config",
+        "category": "Tauri & Electron Config View"
+      },
+      {
+        "command": "zovoTauriview.openWalkthrough",
+        "title": "Get Started",
+        "category": "Tauri & Electron Config View"
+      },
+      {
+        "command": "zovoTauriview.moreViewers",
+        "title": "More free tools by Zovo",
+        "category": "Tauri & Electron Config View"
+      },
+      {
+        "command": "zovoTauriview.supportDeveloper",
+        "title": "Support the developer",
+        "category": "Tauri & Electron Config View"
+      },
+      {
+        "command": "zovoTauriview.auditDesktopConfig",
+        "title": "Audit desktop app security (Pro, 1 free try)",
+        "category": "Tauri & Electron Config View"
+      },
+      {
+        "command": "zovoTauriview.diffDesktopConfigs",
+        "title": "Compare two desktop configs (Pro, 1 free try)",
+        "category": "Tauri & Electron Config View"
+      },
+      {
+        "command": "zovoTauriview.exportDesktopInventory",
+        "title": "Export desktop config inventory (Pro, 1 free try)",
+        "category": "Tauri & Electron Config View"
+      },
+      {
+        "command": "zovoTauriview.zovoPro.auditDesktopConfig",
+        "title": "Zovo Pro: Audit desktop app security"
+      },
+      {
+        "command": "zovoTauriview.zovoPro.diffDesktopConfigs",
+        "title": "Zovo Pro: Compare two desktop configs"
+      },
+      {
+        "command": "zovoTauriview.zovoPro.exportDesktopInventory",
+        "title": "Zovo Pro: Export desktop config inventory"
+      },
+      {
+        "command": "zovoTauriview.zovoTitle.auditDesktopConfig",
+        "title": "Zovo Pro: Audit desktop app security"
+      },
+      {
+        "command": "zovoTauriview.zovoTitle.diffDesktopConfigs",
+        "title": "Zovo Pro: Compare two desktop configs"
+      },
+      {
+        "command": "zovoTauriview.zovoTitle.exportDesktopInventory",
+        "title": "Zovo Pro: Export desktop config inventory"
+      },
+      {
+        "command": "zovoTauriview.getPro",
+        "title": "Get Zovo Pro (USD 19 once, all Zovo extensions)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoTauriview.payWithPayPal",
+        "title": "Pay for Zovo Pro with PayPal (USD 19, team of 5 USD 59)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoTauriview.unlockWithSponsors",
+        "title": "I already paid: activate with GitHub Sponsors",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoTauriview.enterLicenseKey",
+        "title": "Enter Zovo Pro license key",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoTauriview.removeLicense",
+        "title": "Remove Zovo Pro from this editor",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoTauriview.payByCard",
+        "title": "Pay for Zovo Pro by card (USD 19)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoTauriview.enterKey",
+        "title": "Enter a key",
+        "category": "Zovo Pro"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "zovoTauriview.zovoTitle.auditDesktopConfig",
+          "when": "activeCustomEditorId == 'zovo-tauriview.viewer' && config.zovoTauriview.showProTools",
+          "group": "zovoPro@1"
+        },
+        {
+          "command": "zovoTauriview.zovoTitle.diffDesktopConfigs",
+          "when": "activeCustomEditorId == 'zovo-tauriview.viewer' && config.zovoTauriview.showProTools",
+          "group": "zovoPro@2"
+        },
+        {
+          "command": "zovoTauriview.zovoTitle.exportDesktopInventory",
+          "when": "activeCustomEditorId == 'zovo-tauriview.viewer' && config.zovoTauriview.showProTools",
+          "group": "zovoPro@3"
+        }
+      ],
+      "explorer/context": [
+        {
+          "command": "zovoTauriview.openWith",
+          "when": "resourceFilename =~ /^(tauri(\\..+)?\\.conf\\.json|electron-builder\\.(yml|yaml|json)|forge\\.config\\.(js|ts)|capacitor\\.config\\.json)$/i && !explorerResourceIsFolder",
+          "group": "navigation@9"
+        },
+        {
+          "command": "zovoTauriview.zovoPro.auditDesktopConfig",
+          "when": "resourceFilename =~ /^(tauri(\\..+)?\\.conf\\.json|electron-builder\\.(yml|yaml|json)|forge\\.config\\.(js|ts)|capacitor\\.config\\.json)$/i && !explorerResourceIsFolder && config.zovoTauriview.showProTools",
+          "group": "zovoPro@1"
+        },
+        {
+          "command": "zovoTauriview.zovoPro.diffDesktopConfigs",
+          "when": "resourceFilename =~ /^(tauri(\\..+)?\\.conf\\.json|electron-builder\\.(yml|yaml|json)|forge\\.config\\.(js|ts)|capacitor\\.config\\.json)$/i && !explorerResourceIsFolder && config.zovoTauriview.showProTools",
+          "group": "zovoPro@2"
+        },
+        {
+          "command": "zovoTauriview.zovoPro.exportDesktopInventory",
+          "when": "resourceFilename =~ /^(tauri(\\..+)?\\.conf\\.json|electron-builder\\.(yml|yaml|json)|forge\\.config\\.(js|ts)|capacitor\\.config\\.json)$/i && !explorerResourceIsFolder && config.zovoTauriview.showProTools",
+          "group": "zovoPro@3"
+        }
+      ],
+      "commandPalette": [
+        { "command": "zovoTauriview.auditDesktopConfig", "when": "config.zovoTauriview.showProTools" },
+        { "command": "zovoTauriview.diffDesktopConfigs", "when": "config.zovoTauriview.showProTools" },
+        { "command": "zovoTauriview.exportDesktopInventory", "when": "config.zovoTauriview.showProTools" },
+        { "command": "zovoTauriview.zovoPro.auditDesktopConfig", "when": "false" },
+        { "command": "zovoTauriview.zovoPro.diffDesktopConfigs", "when": "false" },
+        { "command": "zovoTauriview.zovoPro.exportDesktopInventory", "when": "false" },
+        { "command": "zovoTauriview.zovoTitle.auditDesktopConfig", "when": "false" },
+        { "command": "zovoTauriview.zovoTitle.diffDesktopConfigs", "when": "false" },
+        { "command": "zovoTauriview.zovoTitle.exportDesktopInventory", "when": "false" }
+      ]
+    },
+    "configuration": {
+      "title": "Tauri & Electron Config View",
+      "properties": {
+        "zovoTauriview.maxFileMB": {
+          "type": "number",
+          "default": 16,
+          "minimum": 1,
+          "maximum": 128,
+          "description": "Desktop app config files up to this size open in Tauri & Electron Config View."
+        },
+        "zovoTauriview.pageSize": {
+          "type": "number",
+          "default": 100,
+          "minimum": 20,
+          "maximum": 500,
+          "description": "Parsed security policies, bundle targets, updaters and permissions shown on one page."
+        },
+        "zovoTauriview.showProTools": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the Zovo Pro tools (security audit, config diff and inventory export) in the Command Palette, the Explorer menu, the editor title menu and the viewer toolbar. Everything free stays visible."
+        },
+        "zovoTauriview.askForRating": {
+          "type": "boolean",
+          "default": true,
+          "description": "Ask once for a store rating after 3 desktop app config files open without an error across 2 days. Choosing No thanks never asks again. Nothing is sent anywhere."
+        },
+        "zovoTauriview.showSupportLinks": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the small Rate, More free tools and Zovo Pro links at the bottom of the viewer. Nothing is sent anywhere."
+        },
+        "zovo.tauriview.trial.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the 7-day Zovo Pro trial button in the Pro panel."
+        }
+      }
+    },
+    "walkthroughs": [
+      {
+        "id": "zovoTauriview.start",
+        "title": "Get started with Tauri & Electron Config View",
+        "description": "Inspect tauri.conf.json, electron-builder.yml, electron-builder.json, forge.config.js and capacitor.config.json offline in VS Code.",
+        "steps": [
+          {
+            "id": "open",
+            "title": "Open a Tauri, Electron or Capacitor config file",
+            "description": "Click any tauri.conf.json, electron-builder.yml, electron-builder.json, forge.config.js or capacitor.config.json file in the Explorer, or run Open in Tauri & Electron Config View.\n[Open the sample Tauri config](command:zovoTauriview.openSample)",
+            "media": {
+              "image": "images/screenshot.png",
+              "altText": "A tauri.conf.json file open in the viewer showing CSP rules, allowlist permissions, bundle targets and security findings."
+            },
+            "completionEvents": [
+              "onCommand:zovoTauriview.openSample"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "scripts": {
+    "test": "node scripts/test.js",
+    "package": "npx -y @vscode/vsce@3 package --no-dependencies"
+  },
+  "sponsor": {
+    "url": "https://github.com/sponsors/theluckystrike/sponsorships?tier_id=679878"
+  }
+}
